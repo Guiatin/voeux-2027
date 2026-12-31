@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonne année 2027 de la part d’Emmanuel</title>
+<meta name="claude:search" content="Une carte de vœux animée pour 2027 signée Emmanuel. On touche l’enveloppe pour lancer des feux d’artifice et lire le message.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at top,#3b1466,#0b0620 70%) #0b0620;color:#fff;font:19px/1.6 system-ui,sans-serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:0 20px}
+.card{width:100%;max-width:380px;padding:28px 20px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff40;box-shadow:0 0 50px #ff4fa055;animation:in .9s}
+[hidden]{display:none}
+.env{font-size:6rem;background:none;border:0;animation:bounce 1.2s infinite}
+h1{font-size:3.6rem;line-height:1.1;margin:.2em 0;background:linear-gradient(90deg,#ffd54a,#ff5fa2,#6ee7ff,#ffd54a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+#msg{min-height:8em}
+.again{font:inherit;padding:10px 24px;border:0;border-radius:30px;background:linear-gradient(90deg,#ff5fa2,#ff9a3c);color:#fff}
+@keyframes bounce{50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes shine{to{background-position:300%}}
+@keyframes in{from{opacity:0;transform:scale(.6)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<div class="card" id="a"><p id="hi">Salut toi 👋</p><button class="env" id="open" aria-label="Ouvrir">💌</button><p><b>Emmanuel</b> t’a envoyé une surprise<br>Touche l’enveloppe 👆</p></div>
+<div class="card" id="b" hidden><div>Bonne année</div><h1>2027</h1><p id="msg"></p><p><b>— Emmanuel 🫡</b></p><button class="again" id="more">🎆 Encore !</button></div>
+</main>
+<script>
+const x=c.getContext('2d');let p=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function boom(){const X=Math.random()*c.width,Y=Math.random()*c.height*.6,h=Math.random()*360;
+for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*4;p.push({x:X,y:Y,u:Math.cos(a)*s,v:Math.sin(a)*s,l:70,h})}}
+(function draw(){x.clearRect(0,0,c.width,c.height);p=p.filter(q=>q.l-->0);
+for(const q of p){q.x+=q.u;q.y+=q.v;q.v+=.05;x.fillStyle=`hsla(${q.h},100%,65%,${q.l/70})`;x.fillRect(q.x,q.y,4,4)}
+requestAnimationFrame(draw)})();
+const n=new URLSearchParams(location.search).get('ami');
+if(n)hi.textContent='Salut '+n.slice(0,30)+' 👋';
+const t='Que 2027 t’apporte la santé, la paix, la réussite et plein de joie. Merci d’être dans ma vie, et que tous tes projets deviennent réalité ✨';
+open_=()=>{a.hidden=true;b.hidden=false;for(let i=0;i<4;i++)setTimeout(boom,i*250);setInterval(boom,900);
+const L=[...t];let i=0;const k=setInterval(()=>{msg.textContent+=L[i++];if(i>=L.length)clearInterval(k)},40)};
+document.getElementById('open').onclick=open_;
+more.onclick=()=>{for(let i=0;i<5;i++)setTimeout(boom,i*120)};
+</script>
+</body>
+</html>
